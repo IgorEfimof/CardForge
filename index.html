@@ -132,6 +132,34 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 }
 @media(min-width:761px) and (max-width:1120px){.canvas-wrap{min-height:450px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* VibeFeedback public feedback wall */
+.vf-launch{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9998;border:1px solid var(--line);border-radius:999px;padding:12px 16px;background:var(--accent);color:#10130d;font:750 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.3);cursor:pointer}
+.vf-wall-modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.68);padding:12px;align-items:center;justify-content:center}
+.vf-wall-modal.show{display:flex}
+.vf-wall-dialog{width:min(620px,100%);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.vf-wall-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+.vf-wall-title{font-size:17px;font-weight:750}.vf-wall-subtitle{margin-top:3px;color:var(--muted);font-size:12px}
+.vf-wall-close{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:22px;cursor:pointer}
+.vf-wall-list{flex:1;overflow:auto;min-height:100px;padding:14px}
+.vf-wall-status{padding:18px 10px;text-align:center;color:var(--muted);font-size:13px}
+.vf-wall-post{padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow-wrap:anywhere}
+.vf-wall-post-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}
+.vf-wall-kind{font-size:11px;font-weight:700;color:var(--accent)}.vf-wall-date{font-size:10px;color:var(--muted)}
+.vf-wall-post-text{font-size:13px;line-height:1.5;white-space:pre-wrap}
+.vf-wall-reply{margin:10px 0 0 12px;padding:9px 11px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:var(--bg)}
+.vf-wall-reply-author{margin-bottom:4px;font-size:11px;font-weight:700;color:var(--accent)}
+.vf-wall-reply-text{font-size:12px;line-height:1.45;white-space:pre-wrap}
+.vf-wall-form{padding:14px;border-top:1px solid var(--line)}
+.vf-wall-form select,.vf-wall-form textarea,.vf-wall-form input{display:block;width:100%;margin-bottom:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+.vf-wall-form textarea{min-height:76px;max-height:150px;resize:vertical}
+.vf-wall-form-row{display:flex;gap:8px}
+.vf-wall-submit{flex:1;min-height:42px;border:0;border-radius:10px;background:var(--accent);color:#10130d;font-weight:750;cursor:pointer}
+.vf-wall-submit:disabled{opacity:.55;cursor:wait}
+.vf-wall-refresh{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);cursor:pointer}
+.vf-wall-note{margin-top:8px;color:var(--muted);font-size:10px;line-height:1.4}
+@media(max-width:520px){.vf-launch{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.vf-wall-modal{padding:7px}.vf-wall-dialog{max-height:95dvh}}
+
 </style>
 </head>
 <body>
@@ -773,6 +801,37 @@ option><option>Другое</option>
   window.addEventListener('beforeunload',()=>state.images.forEach(i=>{if(i.url.startsWith('blob:'))URL.revokeObjectURL(i.url)}));
   updateScaleLabels();renderSavedProjects();render();
 })();
+
+/* VibeFeedback integration: CardForge */
+const VF_WALL_API="https://vibefeedback-api.rromanov2023.workers.dev";
+const VF_WALL_PROJECT_ID="CARD_CODE_PLACEHOLDER";
+const VF_WALL_TYPES={idea:"Идея / улучшение",bug:"Ошибка",question:"Вопрос",praise:"Похвала"};
+let vfWallRefreshTimer=null,vfWallBusy=false,vfWallLoading=false;
+function openVfWall(){const m=document.getElementById("vfWallModal");m.classList.add("show");loadVfWall();if(vfWallRefreshTimer)clearInterval(vfWallRefreshTimer);vfWallRefreshTimer=setInterval(()=>{if(m.classList.contains("show"))loadVfWall()},30000);}
+function closeVfWall(){document.getElementById("vfWallModal").classList.remove("show");if(vfWallRefreshTimer)clearInterval(vfWallRefreshTimer);vfWallRefreshTimer=null;}
+function vfWallNode(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
+function vfWallDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleString("ru-RU",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});}
+async function loadVfWall(){const list=document.getElementById("vfWallList");if(vfWallLoading)return;vfWallLoading=true;try{const r=await fetch(`${VF_WALL_API}/api/public/projects/${encodeURIComponent(VF_WALL_PROJECT_ID)}/feed`,{headers:{Accept:"application/json"},cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);list.replaceChildren();const items=Array.isArray(d.items)?d.items:[];if(!items.length){list.appendChild(vfWallNode("div","vf-wall-status","Пока сообщений нет. Будьте первым!"));return;}items.forEach(item=>{const post=vfWallNode("article","vf-wall-post"),top=vfWallNode("div","vf-wall-post-top");top.appendChild(vfWallNode("span","vf-wall-kind",VF_WALL_TYPES[item.type]||"Сообщение"));top.appendChild(vfWallNode("time","vf-wall-date",vfWallDate(item.created_at)));post.appendChild(top);post.appendChild(vfWallNode("div","vf-wall-post-text",item.text||""));(Array.isArray(item.replies)?item.replies:[]).forEach(reply=>{const n=vfWallNode("div","vf-wall-reply");n.appendChild(vfWallNode("div","vf-wall-reply-author",reply.author||"Команда"));n.appendChild(vfWallNode("div","vf-wall-reply-text",reply.message||""));post.appendChild(n);});list.appendChild(post);});}catch(e){list.replaceChildren(vfWallNode("div","vf-wall-status","Не удалось загрузить ленту: "+e.message));}finally{vfWallLoading=false;}}
+document.getElementById("vfWallForm").addEventListener("submit",async e=>{e.preventDefault();if(vfWallBusy)return;const message=document.getElementById("vfWallText").value.trim();if(!message)return;const btn=document.getElementById("vfWallSubmit");vfWallBusy=true;btn.disabled=true;btn.textContent="Отправляем…";try{const r=await fetch(`${VF_WALL_API}/api/public/projects/${encodeURIComponent(VF_WALL_PROJECT_ID)}/feed`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({type:document.getElementById("vfWallType").value,text:message,email:document.getElementById("vfWallEmail").value.trim()||null,page:location.pathname})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);document.getElementById("vfWallText").value="";alert("Сообщение отправлено.");await loadVfWall();}catch(err){alert("Не удалось отправить сообщение: "+err.message);}finally{vfWallBusy=false;btn.disabled=false;btn.textContent="Отправить сообщение";}});
+document.getElementById("vfWallModal").addEventListener("click",e=>{if(e.target.id==="vfWallModal")closeVfWall();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("vfWallModal").classList.contains("show"))closeVfWall();});
+
 </script>
+
+<button class="vf-launch" type="button" onclick="openVfWall()" aria-label="Обратная связь">💬 Обратная связь</button>
+<div class="vf-wall-modal" id="vfWallModal" role="dialog" aria-modal="true" aria-labelledby="vfWallTitle">
+ <section class="vf-wall-dialog">
+  <div class="vf-wall-head"><div><div class="vf-wall-title" id="vfWallTitle">Сообщество CardForge</div><div class="vf-wall-subtitle">Обратная связь и предложения разработчику</div></div><button class="vf-wall-close" type="button" onclick="closeVfWall()" aria-label="Закрыть">×</button></div>
+  <div class="vf-wall-list" id="vfWallList"><div class="vf-wall-status">Загружаем ленту…</div></div>
+  <form class="vf-wall-form" id="vfWallForm">
+   <select id="vfWallType" aria-label="Тип сообщения"><option value="idea">Идея / улучшение</option><option value="question">Вопрос</option><option value="bug">Сообщить об ошибке</option><option value="praise">Похвала</option></select>
+   <textarea id="vfWallText" maxlength="4000" required placeholder="Напишите сообщение разработчику…"></textarea>
+   <input id="vfWallEmail" type="email" maxlength="254" autocomplete="email" placeholder="Email для личного ответа (необязательно)">
+   <div class="vf-wall-form-row"><button class="vf-wall-submit" id="vfWallSubmit" type="submit">Отправить сообщение</button><button class="vf-wall-refresh" type="button" onclick="loadVfWall()">↻</button></div>
+   <div class="vf-wall-note">Сообщение появится в ленте CardForge. Email, если указан, не публикуется.</div>
+  </form>
+ </section>
+</div>
+
 </body>
 </html>
