@@ -804,7 +804,7 @@ option><option>Другое</option>
 
 /* VibeFeedback integration: CardForge */
 const VF_WALL_API="https://vibefeedback-api.rromanov2023.workers.dev";
-const VF_WALL_PROJECT_ID="CARD_CODE_PLACEHOLDER";
+const VF_WALL_PROJECT_ID="USY9yjHIaWyxjWqqkAKlL-T6";
 const VF_WALL_TYPES={idea:"Идея / улучшение",bug:"Ошибка",question:"Вопрос",praise:"Похвала"};
 let vfWallRefreshTimer=null,vfWallBusy=false,vfWallLoading=false;
 function openVfWall(){const m=document.getElementById("vfWallModal");m.classList.add("show");loadVfWall();if(vfWallRefreshTimer)clearInterval(vfWallRefreshTimer);vfWallRefreshTimer=setInterval(()=>{if(m.classList.contains("show"))loadVfWall()},30000);}
