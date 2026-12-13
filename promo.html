@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0e13">
+<title>CardForge — студия карточек маркетплейсов</title>
+<meta name="description" content="CardForge — создавайте выразительные карточки товаров: фото, типографика, шаблоны, AI-обработка фона и экспорт.">
+<style>
+:root{--bg:#0c0e13;--panel:#151821;--panel2:#1b1f2a;--line:#2b3040;--text:#f4f6fb;--muted:#a0a7ba;--lime:#a5f05c;--lime2:#d2ff9d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:0 28px}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:900;letter-spacing:-.5px}.logo{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--lime);color:#12170c;font-size:20px;font-weight:950}.brand span{color:var(--lime)}
+.navlink{font-size:13px;font-weight:750;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:82px 0 92px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 13px var(--lime)}
+h1{font-size:clamp(43px,5.7vw,68px);line-height:1.02;letter-spacing:-3px;margin:19px 0 20px;font-weight:900}
+h1 em{font-style:normal;color:var(--lime)}.lead{color:var(--muted);font-size:17px;max-width:510px;line-height:1.7}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:29px}.btn{min-height:50px;padding:0 21px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;transition:.18s}
+.btn.primary{background:var(--lime);color:#151b0f;box-shadow:0 9px 28px #a5f05c22}.btn.primary:hover{background:var(--lime2);transform:translateY(-2px)}.btn.secondary{border:1px solid #3a4050;background:#171b25}
+.meta{font-size:11px;color:#798194;margin-top:17px}
+.art{position:relative;padding:15px;background:linear-gradient(145deg,#202634,#11141c);border:1px solid #343b4b;border-radius:22px;box-shadow:0 30px 80px #0007}
+.arthead{height:27px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #ffffff12;padding:0 4px 11px}.arthead i{width:8px;height:8px;background:#51596a;border-radius:50%}.arthead span{margin-left:auto;font-size:9px;color:#7e879b;letter-spacing:.7px}
+.canvas{margin:15px auto 4px;max-width:470px;aspect-ratio:1.2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mockpanel{background:#191e29;border:1px solid #343b4b;border-radius:12px;padding:11px;display:flex;flex-direction:column}
+.mlabel{font-size:9px;color:#8f98ab;letter-spacing:1px;font-weight:900;margin-bottom:9px}
+.photo{flex:1;min-height:140px;border-radius:8px;background:linear-gradient(135deg,#d9e3cb,#7b9270);position:relative;overflow:hidden;display:grid;place-items:center}
+.jar{width:75px;height:105px;border-radius:17px 17px 22px 22px;background:linear-gradient(100deg,#f7f8e9,#c4d2ad 55%,#899d79);box-shadow:12px 14px 22px #19211755;position:relative}
+.jar:before{content:"";position:absolute;top:-13px;left:22px;width:31px;height:17px;border-radius:5px 5px 2px 2px;background:#647a56}
+.jar:after{content:"PURE\A CARE";white-space:pre;position:absolute;top:41px;left:0;right:0;text-align:center;color:#34432b;font-size:9px;font-weight:950;line-height:1.3}
+.tag{position:absolute;top:10px;left:10px;background:#a5f05c;color:#17200f;border-radius:5px;padding:5px 7px;font-size:8px;font-weight:950}
+.design{flex:1;min-height:140px;border-radius:8px;background:linear-gradient(145deg,#252c39,#11151d);position:relative;overflow:hidden;padding:15px}
+.design .headline{font-size:20px;line-height:1.02;font-weight:950;letter-spacing:-.7px;color:#f5f7f0;max-width:125px}
+.design .headline b{color:var(--lime)}.design .lines{font-size:9px;color:#b1bbad;margin-top:9px;line-height:1.5}
+.design .circle{position:absolute;width:100px;height:100px;border-radius:50%;border:1px solid #a5f05c66;right:-20px;bottom:-24px;box-shadow:0 0 0 12px #a5f05c0d,0 0 0 25px #a5f05c08}
+.toolrow{display:flex;gap:6px;margin-top:9px}.toolrow span{background:#252c39;border:1px solid #3b4352;color:#b6c0d0;border-radius:5px;padding:4px 7px;font-size:8px;font-weight:800}
+.float{position:absolute;background:#1a202b;border:1px solid #414a59;border-radius:11px;padding:10px 13px;box-shadow:0 12px 25px #0007;font-size:10px;font-weight:800;color:#dfe6d9}
+.float b{display:block;color:var(--lime);font-size:15px}.float.one{left:-23px;bottom:35px}.float.two{right:-22px;top:45px}
+.section{padding:78px 0}.section.alt{background:#11141c;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+.center{text-align:center}.kicker{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-1.6px;margin:12px 0}
+.sub{max-width:640px;margin:0 auto;color:var(--muted);font-size:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.feature{background:linear-gradient(145deg,#191e29,#141720);border:1px solid #2d3442;border-radius:15px;padding:23px;min-height:185px}
+.ico{width:42px;height:42px;border-radius:12px;background:#a5f05c18;border:1px solid #a5f05c35;color:var(--lime);display:grid;place-items:center;font-size:19px;margin-bottom:17px}
+.feature h3{font-size:15px;margin:0 0 8px}.feature p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.step{padding:19px;border:1px solid #303747;background:#171b25;border-radius:13px}.num{font-size:10px;color:var(--lime);font-weight:950;letter-spacing:1px}.step b{display:block;margin:9px 0 5px;font-size:14px}.step p{margin:0;color:var(--muted);font-size:11px}
+.cta{border:1px solid #45533a;border-radius:22px;padding:58px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#26351d 0%,#171d19 42%,#141821 100%);position:relative;overflow:hidden}
+.cta h2{margin:0 0 12px}.cta p{color:#b4bdac;max-width:530px;margin:0 auto 25px;font-size:14px}.cta .btn{position:relative}
+footer{padding:28px 0;color:#737c8e;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:52px;padding:58px 0 70px}.art{max-width:600px;width:94%;margin:auto}.features{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.shell{padding:0 17px}header{height:67px}.hero{padding-top:43px}h1{font-size:45px;letter-spacing:-2px}.lead{font-size:15px}.features,.flow{grid-template-columns:1fr}.section{padding:58px 0}.canvas{gap:7px}.mockpanel{padding:8px}.photo,.design{min-height:120px}.design{padding:11px}.design .headline{font-size:17px}.float.one{left:-8px}.float.two{right:-8px}.cta{padding:44px 18px}}
+</style></head><body>
+<div class="shell"><header><a class="brand" href="./promo.html"><span class="logo">C</span>Card<span>Forge</span></a><a class="navlink" href="./index.html">Открыть редактор ↗</a></header>
+<section class="hero"><div>
+<div class="eyebrow">Студия визуала для маркетплейсов</div>
+<h1>Соберите карточку.<br><em>Выделите товар.</em></h1>
+<p class="lead">CardForge помогает превращать фотографии в выразительные товарные карточки. Работайте с изображениями, типографикой и шаблонами — и сохраняйте готовый дизайн в высоком качестве.</p>
+<div class="actions"><a class="btn primary" href="./index.html">Открыть CardForge&nbsp; →</a><a class="btn secondary" href="#features">Возможности</a></div>
+<div class="meta">Редактор в браузере · Темы Light, Dark и Warm · Экспорт PNG</div>
+</div>
+<div class="art"><div class="arthead"><i></i><i></i><i></i><span>CARDFORGE / WORKSPACE</span></div>
+<div class="canvas"><div class="mockpanel"><div class="mlabel">01 — ИСХОДНОЕ ФОТО</div><div class="photo"><div class="jar"></div><span class="tag">ВАШ ТОВАР</span></div><div class="toolrow"><span>ФОТО</span><span>ФОН</span></div></div>
+<div class="mockpanel"><div class="mlabel">02 — ГОТОВЫЙ ДИЗАЙН</div><div class="design"><div class="headline">УХОД<br><b>КАЖДЫЙ</b><br>ДЕНЬ</div><div class="lines">• Мягкая формула<br>• Продуманный состав<br>• Для ежедневного ухода</div><div class="circle"></div></div><div class="toolrow"><span>ТЕКСТ</span><span>СТИЛЬ</span><span>PNG</span></div></div></div>
+<div class="float one"><b>3 темы</b>Light · Dark · Warm</div><div class="float two"><b>PNG</b>Экспорт макета</div></div>
+</section></div>
+<section class="section alt" id="features"><div class="shell"><div class="center"><div class="kicker">Инструменты CardForge</div><h2>Визуал, который работает<br>на ваш продукт</h2><p class="sub">Соберите цельную композицию, сохранив контроль над фотографиями, текстом и стилем карточки.</p></div>
+<div class="features">
+<article class="feature"><div class="ico">▧</div><h3>Работа с фотографиями</h3><p>Загружайте несколько изображений, выбирайте главное, настраивайте масштаб и расположение.</p></article>
+<article class="feature"><div class="ico">✦</div><h3>AI-обработка фона</h3><p>Подключайте совместимый backend для удаления фона и генерации нового окружения.</p></article>
+<article class="feature"><div class="ico">Aa</div><h3>Выразительная типографика</h3><p>Добавляйте заголовки, подзаголовки, преимущества, акцентные плашки и подписи.</p></article>
+<article class="feature"><div class="ico">◐</div><h3>Готовые визуальные темы</h3><p>Выбирайте Light, Dark или Warm, пропорции холста и акцентные цвета.</p></article>
+<article class="feature"><div class="ico">⇩</div><h3>Экспорт в PNG</h3><p>Сохраняйте готовую карточку с выбором разрешения для дальнейшего использования.</p></article>
+<article class="feature"><div class="ico">▣</div><h3>Сохранение проектов</h3><p>Храните проекты локально в браузере и возвращайтесь к редактированию позже.</p></article>
+</div></div></section>
+<section class="section"><div class="shell"><div class="center"><div class="kicker">Рабочий процесс</div><h2>От фотографии до готовой карточки</h2><p class="sub">Ничего лишнего: основные инструменты собраны в одном рабочем пространстве.</p></div>
+<div class="flow"><div class="step"><div class="num">01 / ЗАГРУЗКА</div><b>Добавьте изображения</b><p>Выберите фото товара и определите главное изображение.</p></div><div class="step"><div class="num">02 / ОФОРМЛЕНИЕ</div><b>Настройте фон и стиль</b><p>Подберите тему, цвета и композицию карточки.</p></div><div class="step"><div class="num">03 / ДЕТАЛИ</div><b>Добавьте текст</b><p>Расставьте заголовки, преимущества и акценты.</p></div><div class="step"><div class="num">04 / РЕЗУЛЬТАТ</div><b>Экспортируйте PNG</b><p>Сохраните готовый визуал и используйте его для товара.</p></div></div>
+</div></section>
+<section class="section alt"><div class="shell"><div class="cta"><h2>Ваш товар заслуживает<br>сильной подачи</h2><p>Откройте CardForge и создайте собственную карточку товара прямо в браузере.</p><a class="btn primary" href="./index.html">НАЧАТЬ РАБОТУ В CARDFORGE&nbsp; →</a></div></div></section>
+<div class="shell"><footer><span>© CardForge · Авторский проект Игоря Ефимова</span><a href="https://github.com/IgorEfimof/CardForge">GitHub проекта ↗</a></footer></div>
+</body></html>
