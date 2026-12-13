@@ -9,6 +9,11 @@
   <img src="https://img.shields.io/badge/Интерфейс-адаптивный-2563eb?style=for-the-badge" alt="Адаптивный интерфейс">
 </p>
 
+## Презентация и запуск
+
+- [Посмотреть рекламную презентацию CardForge](https://igorefimof.github.io/CardForge/promo.html)
+- [Открыть приложение](https://igorefimof.github.io/CardForge/)
+
 ## Возможности
 
 - **Работа с фото:** загрузка нескольких изображений, выбор главного, масштабирование и позиционирование.
